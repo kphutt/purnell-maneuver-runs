@@ -1,0 +1,14 @@
+# Mutation testing for recount.py: break one line at a time and see whether a test fails.
+# Run from the repo root: uv run --project scripts/mutants-py --locked poodle
+[poodle]
+source_folders = ["."]
+only_files = ["recount.py"]
+max_workers = 4
+min_timeout = 30
+timeout_multiplier = 5
+runner = "command_line"
+reporters = ["summary", "not_found"]
+fail_under = 100
+
+[poodle.runner_opts]
+command_line = "python -m unittest --failfast"

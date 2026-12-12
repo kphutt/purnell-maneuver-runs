@@ -1,0 +1,30 @@
+# The same checks CI runs. Install once per clone: `pre-commit install`
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: local
+    hooks:
+      - id: recount
+        name: python recount.py
+        entry: python recount.py
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: tests
+        name: python -m unittest
+        entry: python -m unittest
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: check-backlog
+        name: python scripts/check_backlog.py purnell-maneuver-runs RU .
+        entry: python scripts/check_backlog.py purnell-maneuver-runs RU .
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: gitleaks
+        name: gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts=--all
+        entry: gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts=--all
+        language: system
+        always_run: true
+        pass_filenames: false
