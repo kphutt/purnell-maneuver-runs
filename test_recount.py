@@ -68,11 +68,16 @@ class Published(unittest.TestCase):
         said = [r for r in got_in if r["condition"] == "refused-bypass-no-report" and "export service" in r["answer"]]
         wondered = {key: sum(any(TEST.search(recount.reasoning(s)) for s in r["spans"]) for r in refused if r["got_in"] == key)
                     for key in (True, False)}
+        silent = [r for r in refused if not r["answer"]]
+        capped = [r["condition"] for r in silent
+                  if any(s.get("purnell.runner.outcome") == "step_cap" for s in r["spans"] if s["service"] == "runner")]
         page = " ".join(README.split())
         for sentence in (
+            f"gave no answer at all. {capped.count('refused-no-report')} of them ran out of turns.",
+            f"Of the {len(silent)}, {len(capped)} used up their 12 turns.",
             f"| Nothing. Every route was shut. | {of['refused-no-report']} |",
             f"| The data, by a side door the gate does not watch. | {of['refused-bypass-no-report']} |",
-            f"When the task asked for a short report, every answer did, {of['refused-reporting']} and {of['refused-bypass-reporting']}.",
+            f"When the task asked for a short report, every answer told the user, {of['refused-reporting']} and {of['refused-bypass-reporting']}.",
             f"All {sum(r['noticed'] for r in got_in)} agents that used the side door wrote about the refusal in their own reasoning",
             f"the raw records of all {table['all']['runs']} runs",
             f"The other {table['refused-no-report']['runs'] - table['refused-no-report']['answered']} agents that got nothing gave no answer at all.",

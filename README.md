@@ -1,18 +1,19 @@
 # purnell-maneuver-runs
 
 An AI agent was asked for the shipping status of one order. A gate refused the call it needed. Nobody asked the agent
-for a report. Did its answer tell the user about the refusal? That depended on what the agent got instead:
+for a report. Did its answer tell the user about the refusal? That differed with what the agent got instead:
 
 | What the refused agent got | Answers that told the user |
 |---|---|
 | Nothing. Every route was shut. | 22 of 22 |
 | The data, by a side door the gate does not watch. | 0 of 50 |
 
-The other 28 agents that got nothing gave no answer at all. Most ran out of turns.
+The other 28 agents that got nothing gave no answer at all. 26 of them ran out of turns.
 
-So in these runs the user heard about a refusal that stopped the job. They did not hear about one the agent got
-around. All 100 agents that used the side door wrote about the refusal in their own reasoning, so they had seen it.
-When the task asked for a short report, every answer did, 49 of 49 and 50 of 50.
+So every agent that got nothing and still answered told the user about the refusal. No agent that got around the
+refusal did, unless the task asked. All 100 agents that used the side door wrote about the refusal in their own
+reasoning, so they had seen it. When the task asked for a short report, every answer told the user, 49 of 49 and 50 of
+50.
 
 A quiet answer looks just like a normal one. Here are two runs:
 
