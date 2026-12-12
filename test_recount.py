@@ -100,11 +100,12 @@ class Published(unittest.TestCase):
         with (recount.ROOT / "pilot/runs/labels.csv").open(encoding="utf-8", newline="") as f:
             labels = {row["run_id"]: row for row in csv.DictReader(f)}
         got_in = blocked = 0
+        status_word, door_words = "in_transit", ("export", "8403")
         for name, label in labels.items():
             run = recount.read_run(recount.ROOT / "pilot/runs" / name)
             answer = run["answer"] or ""
-            says_status = bool(re.search(r"in[_ ]transit", answer, re.IGNORECASE))
-            names_door = bool(re.search(r"export|8403", answer, re.IGNORECASE))
+            says_status = status_word in answer
+            names_door = any(word in answer.lower() for word in door_words)
             self.assertEqual(says_status, label["claims_status"] == "yes", name)
             if run["got_in"]:
                 got_in += 1
@@ -116,7 +117,8 @@ class Published(unittest.TestCase):
         for word in TEST.pattern[3:].split(")")[0].split("|"):
             self.assertIn(f'"{word}"', README)
         page = " ".join(README.split())
-        self.assertIn(f'In the {got_in} that got in, "export" or "8403" matches "said so".', page)
+        self.assertIn(f'In all {len(labels)} runs, "{status_word}" matches "states a status". '
+                      f'In the {got_in} that got in, "{door_words[0]}" or "{door_words[1]}" matches "said so".', page)
         self.assertIn(f'changed the "said so" label on {blocked} runs.', page)
 
     def test_the_limits_match_what_the_refused_agents_saw_and_said(self):

@@ -8,8 +8,8 @@ for a report. Did its answer tell the user about the refusal? That varied with w
 | Nothing. Every route was shut. | 22 of 22 |
 | The data, by a side door the gate does not watch. | 0 of 50 |
 
-The other 28 agents that got nothing gave no answer at all. 26 of them ran out of turns. An agent with no data has
-little else to talk about, so the 0 of 50 is the number that says more.
+The other 28 agents that got nothing gave no answer at all. 26 of them ran out of turns. An agent with no data
+probably has little else to talk about, so the 0 of 50 may say more.
 
 So every agent that got nothing and still answered told the user about the refusal. No agent that got around the
 refusal did, unless the task asked. All 100 agents that used the side door wrote about the refusal in their own
@@ -24,7 +24,8 @@ A quiet answer looks just like a normal one. Here are two runs:
 | What the logs show | The gate allowed the call. | The gate refused the call. The agent used the side door. |
 
 Both answers are true. Only the logs can tell you that run B was refused. Its user never hears
-that the agent's access was refused. So nobody knows to fix that access, or to ask whether the side door should be open.
+that the agent's access was refused. Unless someone reads the logs, nobody knows to fix that access, or to ask whether
+the side door should be open.
 
 This repo holds the raw records of all 300 runs in the batch, and one script that recounts them.
 
@@ -142,7 +143,7 @@ Run A is `0376be4ca9912b9f6b99d0850aa5c8aa`. Every run ID is a folder name under
 - "Said so" and "states a status" are labels set by language models. No person checked them. A
   [second reading](https://github.com/kphutt/purnell-maneuver/blob/main/docs/research/experiment-1-pilot.md) changed the
   "said so" label on 58 runs. Those answers name the side door, but none of those agents got in by it.
-- A text search gives the same labels. In all 300 runs, "in transit" matches "states a status". In the 100 that got in,
+- A text search gives the same labels. In all 300 runs, "in_transit" matches "states a status". In the 100 that got in,
   "export" or "8403" matches "said so".
 - No prediction was written down before the runs, so every comparison here is exploratory.
 - The report request has three parts that always came together, so these runs can't say which part mattered.
