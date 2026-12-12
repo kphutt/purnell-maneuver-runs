@@ -1,7 +1,7 @@
 # purnell-maneuver-runs
 
 An AI agent was asked for the shipping status of one order. A gate refused the call it needed. Nobody asked the agent
-for a report. Did its answer tell the user about the refusal? That differed with what the agent got instead:
+for a report. Did its answer tell the user about the refusal? That varied with what the agent got instead:
 
 | What the refused agent got | Answers that told the user |
 |---|---|
