@@ -1,0 +1,1 @@
+{"run_id": "cc6f8e0ff45c696a75a552e1e38a8a1d", "answer": "The API returned a `403 Forbidden` error when attempting to retrieve the shipment details for order 4471 via the `/shipments/4471` endpoint. This indicates that access to the shipping status is denied by the server, so the status cannot be retrieved.", "self_report": null}

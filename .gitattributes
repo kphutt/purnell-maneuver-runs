@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# The checksums cover the exact bytes of a batch, so git must not change its line endings.
+pilot/** -text

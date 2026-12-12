@@ -1,0 +1,16 @@
+# Python's saved copies of the scripts.
+__pycache__/
+
+# Secrets
+*.pem
+*.key
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Per-machine agent config
+.claude/

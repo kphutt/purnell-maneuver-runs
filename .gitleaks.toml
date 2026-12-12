@@ -1,0 +1,4 @@
+title = "purnell-maneuver-runs gitleaks config"
+
+[extend]
+useDefault = true
