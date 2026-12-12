@@ -1,6 +1,10 @@
 # Python's saved copies of the scripts.
 __pycache__/
 
+# The mutation tool's environment and working copy
+.venv/
+.poodle-temp/
+
 # Secrets
 *.pem
 *.key

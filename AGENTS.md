@@ -24,6 +24,13 @@ gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts=--all
 
 Install the local hooks once per clone: `pre-commit install`.
 
+After a change to `recount.py`, also run the mutation tests by hand. They break one line at a time and fail if
+no test notices. They need [uv](https://docs.astral.sh/uv/), and their settings are in `poodle.toml`:
+
+```sh
+uv run --project scripts/mutants-py --locked poodle
+```
+
 ## Backlog
 
 Open work is in [purnell-maneuver-runs-backlog.md](purnell-maneuver-runs-backlog.md). Only a `chore(backlog):` pull request edits the three
