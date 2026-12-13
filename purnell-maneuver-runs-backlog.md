@@ -31,7 +31,6 @@ Next ID: RU-2
 
 | # | Item | Who | Description | Next step | Done when |
 |---|---|---|---|---|---|
-| RU-1 | Tag the pilot batch | agent | The batch is on `main` but has no release, so a page cannot link to a fixed copy of it. | Once the checks pass on `main`, tag the commit that holds `pilot/SHA256SUMS` | A release tag exists, and `python recount.py` on a fresh clone of that tag prints the counts in `README.md` |
 
 ## Needs definition
 

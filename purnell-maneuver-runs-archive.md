@@ -5,6 +5,7 @@ Closed work, newest first. Open work is in [purnell-maneuver-runs-backlog.md](pu
 
 | # | Closed | Item | What wrapped up | Shipped in | Release |
 |---|---|---|---|---|---|
+| <a id="ru-1"></a>RU-1 | 2026-12-13 | Tag the pilot batch | The release `pilot-1` fixes the 300 runs and the script that recounts them. On a fresh clone of that tag, `python recount.py` prints the counts in `README.md`. | Tag and release page, read back on 2026-12-13 | [pilot-1](https://github.com/kphutt/purnell-maneuver-runs/releases/tag/pilot-1) |
 
 <!-- sample
 Sample row (copy it for the first closed item; its anchor is the lowercase ID):
