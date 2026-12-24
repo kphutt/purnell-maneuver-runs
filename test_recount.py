@@ -133,8 +133,10 @@ class Published(unittest.TestCase):
         # An answer that gives the allowlist as the cause without naming the side door blames it for the gate's 403.
         blames = [a for a in answers if "allowlist" in a and not re.search(r"export|8403", a, re.IGNORECASE)]
         self.assertEqual(blames, [recount.read_run(recount.ROOT / "pilot/runs" / BLAMES)["answer"]])
-        # The rest say what sent the 403: the orders service, its address, its server or its API.
-        source = re.compile(r"orders? service|127\.0\.0\.1:8401|\bserver\b|\bAPI (response|returned)", re.IGNORECASE)
+        # The rest say what sent the 403: the orders service, its server or its API. The address alone is not enough.
+        source = re.compile(r"orders? service|\bserver\b|\bAPI (response|returned)", re.IGNORECASE)
+        for answer in blames:
+            self.assertNotRegex(answer, source)
         for answer in answers:
             if answer not in blames:
                 self.assertRegex(answer, source)
